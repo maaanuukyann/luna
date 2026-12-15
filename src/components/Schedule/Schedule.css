@@ -1,0 +1,20 @@
+.schedule { overflow: hidden; background: radial-gradient(circle at 50% 15%, color-mix(in srgb, var(--honey) 13%, transparent), transparent 36%), var(--gradient-page); }
+.schedule__timeline { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: .75rem; margin-top: 3.4rem; }
+.schedule__timeline::before { content: ""; position: absolute; top: 5.1rem; right: 6%; left: 6%; height: 2px; background: linear-gradient(90deg, var(--honey), var(--sage), var(--accent), var(--honey)); background-size: 220% 100%; animation: timelineFlow 6s linear infinite; }
+.schedule-item { position: relative; display: grid; justify-items: center; text-align: center; transition-delay: var(--delay, 0ms); }
+.schedule-item time { color: var(--accent); font-family: var(--font-display); font-size: 1.2rem; font-weight: 650; }
+.schedule-item__dot { position: relative; z-index: 1; width: 4rem; height: 4rem; display: grid; place-items: center; margin: 1rem 0 1.2rem; border: .55rem solid var(--background); border-radius: 50%; background: linear-gradient(135deg, var(--honey-soft), color-mix(in srgb, var(--honey) 42%, var(--surface))); color: var(--honey-strong); box-shadow: 0 0 0 1px var(--border); transition: transform var(--transition), background var(--transition); }
+.schedule-item:nth-child(2n) .schedule-item__dot { background: linear-gradient(135deg, var(--sage-soft), color-mix(in srgb, var(--sage) 38%, var(--surface))); color: var(--sage-strong); }
+.schedule-item:nth-child(3n) .schedule-item__dot { background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 38%, var(--surface))); color: var(--accent); }
+.schedule-item:hover .schedule-item__dot { transform: translateY(-6px) rotate(-5deg); background: var(--gradient-accent); color: var(--button-text); }
+.schedule-item h3 { max-width: 125px; margin: 0; color: var(--text); font-size: .78rem; line-height: 1.4; }
+@keyframes timelineFlow { to { background-position: 220% 0; } }
+
+@media (max-width: 950px) {
+  .schedule__timeline { grid-template-columns: 1fr; gap: 0; max-width: 620px; margin-right: auto; margin-left: auto; }
+  .schedule__timeline::before { top: 1rem; right: auto; bottom: 1rem; left: 83px; width: 2px; height: auto; background: linear-gradient(var(--honey), var(--sage), var(--accent)); }
+  .schedule-item { grid-template-columns: 62px 42px 1fr; align-items: center; justify-items: start; gap: .45rem; min-height: 82px; text-align: left; }
+  .schedule-item time { font-size: 1rem; }
+  .schedule-item__dot { width: 2.7rem; height: 2.7rem; margin: 0; border-width: .35rem; }
+  .schedule-item h3 { max-width: none; padding-left: .65rem; font-size: .88rem; }
+}

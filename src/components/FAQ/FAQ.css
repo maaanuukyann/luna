@@ -1,0 +1,16 @@
+.faq { background: var(--gradient-page); }
+.faq__layout { display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: clamp(2.5rem, 7vw, 7rem); }
+.faq__intro { position: sticky; top: 8rem; }
+.faq__intro .button { margin-top: 1.5rem; }
+.faq__list { display: grid; gap: .8rem; }
+.faq__list details { overflow: hidden; border: 1px solid transparent; border-radius: 1.2rem; background: var(--gradient-surface) padding-box, var(--gradient-border) border-box; background-size: 100% 100%, 240% 240%; box-shadow: var(--shadow-sm); transition: var(--transition); }
+.faq__list details[open] { box-shadow: var(--shadow-md); animation: cardBorderFlow 9s ease infinite; }
+.faq__list summary { display: grid; grid-template-columns: 2rem 1fr 2.5rem; align-items: center; gap: .85rem; padding: 1.25rem; cursor: pointer; list-style: none; }
+.faq__list summary::-webkit-details-marker { display: none; }
+.faq__list summary > span { color: var(--accent); font-family: var(--font-display); font-size: .82rem; }
+.faq__list summary strong { color: var(--text); font-size: .86rem; line-height: 1.4; }
+.faq__list summary i { width: 2.35rem; height: 2.35rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); transition: transform var(--transition); }
+.faq__list details[open] summary i { transform: rotate(90deg); }
+.faq__list details > p { margin: 0; padding: 0 1.3rem 1.35rem 4.1rem; color: var(--text-muted); font-size: .8rem; line-height: 1.75; }
+@media (max-width: 850px) { .faq__layout { grid-template-columns: 1fr; } .faq__intro { position: static; } }
+

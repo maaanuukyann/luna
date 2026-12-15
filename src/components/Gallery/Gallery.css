@@ -1,0 +1,52 @@
+.gallery { background: radial-gradient(circle at 8% 15%, color-mix(in srgb, var(--sage) 18%, transparent), transparent 28%), radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--honey) 18%, transparent), transparent 28%), var(--gradient-section); }
+.gallery__heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 3rem; }
+.gallery__heading .section-copy { max-width: 520px; margin-left: auto; }
+.gallery__grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 260px 260px 300px; gap: .9rem; margin-top: 3rem; }
+.gallery-item { position: relative; overflow: hidden; margin: 0; border: 2px solid transparent; border-radius: var(--radius-md); background: var(--surface) padding-box, var(--gradient-border) border-box; background-size: 100% 100%, 240% 240%; box-shadow: var(--shadow-sm); transform-style: preserve-3d; animation: cardBorderFlow 13s ease-in-out infinite; transition: transform 180ms ease-out, box-shadow var(--transition-slow); transition-delay: var(--delay, 0ms); }
+.gallery-item.reveal.visible { transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+.gallery-item.reveal.visible:not(.is-tilting) { transition-duration: 650ms; }
+.gallery-item.reveal.visible:hover { transform: perspective(1100px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); box-shadow: var(--shadow-lg); }
+.gallery-item::after { content: ""; position: absolute; inset: 0; z-index: 3; background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.25), transparent 34%); opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+.gallery-item.is-tilting::after { opacity: 1; }
+.gallery-item--1 { grid-column: span 5; grid-row: span 2; }
+.gallery-item--2 { grid-column: span 4; }
+.gallery-item--3 { grid-column: span 3; }
+.gallery-item--4 { grid-column: span 3; }
+.gallery-item--5 { grid-column: span 4; }
+.gallery-item--6 { grid-column: span 12; }
+.gallery-item > button { width: 100%; height: 100%; display: block; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transform: translateZ(10px) scale(1.015); transition: transform .75s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+.gallery-item--1 img { object-position: 58% center; }
+.gallery-item__caption { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; gap: .55rem; padding: 1.25rem; background: linear-gradient(transparent 50%, rgba(45,27,19,.78)); color: white; opacity: 0; transform: translateZ(28px); transition: opacity var(--transition); }
+.gallery-item__caption > span { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--honey); color: var(--chocolate); transform: translateY(12px); transition: transform var(--transition); }
+.gallery-item__caption p { margin: 0 0 .3rem; font-size: .8rem; font-weight: 800; transform: translateY(12px); transition: transform var(--transition); }
+.gallery-item:hover img { transform: translateZ(16px) scale(1.085); filter: saturate(1.08) contrast(1.02); }
+.gallery-item:hover .gallery-item__caption { opacity: 1; }
+.gallery-item:hover .gallery-item__caption > span, .gallery-item:hover .gallery-item__caption p { transform: translateY(0); }
+
+.lightbox { position: fixed; inset: 0; z-index: 3100; display: grid; grid-template-columns: 4rem minmax(0, 1100px) 4rem; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; background: rgba(14,10,8,.88); backdrop-filter: blur(18px); animation: modalFade .25s ease both; }
+.lightbox > figure { position: relative; max-height: 88vh; overflow: hidden; margin: 0; border: 1px solid rgba(232,182,106,.3); border-radius: 1.8rem; box-shadow: 0 35px 100px rgba(0,0,0,.5); animation: modalRise .4s ease both; }
+.lightbox > figure img { width: 100%; max-height: 88vh; object-fit: contain; background: #17110e; }
+.lightbox > figure figcaption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 1rem; padding: 2.5rem 1.4rem 1.2rem; background: linear-gradient(transparent, rgba(17,12,9,.85)); color: white; }
+.lightbox > figure figcaption span { color: var(--honey); font-family: var(--font-display); }
+.lightbox > figure figcaption strong { font-size: .8rem; }
+.lightbox__close, .lightbox__nav { display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(255,248,236,.08); color: white; cursor: pointer; backdrop-filter: blur(10px); transition: var(--transition); }
+.lightbox__close:hover, .lightbox__nav:hover { border-color: var(--honey); background: var(--honey); color: var(--chocolate); transform: scale(1.08); }
+.lightbox__close { position: absolute; top: 1.2rem; right: 1.2rem; width: 3rem; height: 3rem; }
+.lightbox__nav { width: 4rem; height: 4rem; }
+
+@media (max-width: 900px) {
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: 380px 240px 240px 260px; }
+  .gallery-item--1 { grid-column: span 2; grid-row: auto; }
+  .gallery-item--2, .gallery-item--3, .gallery-item--4, .gallery-item--5 { grid-column: auto; }
+  .gallery-item--6 { grid-column: span 2; }
+  .gallery-item__caption { opacity: 1; }
+}
+@media (max-width: 650px) { .lightbox { grid-template-columns: 1fr; padding: .6rem; } .lightbox > figure { grid-row: 1; } .lightbox__nav { position: absolute; bottom: 1rem; z-index: 3; width: 3.1rem; height: 3.1rem; } .lightbox__nav--prev { left: 1rem; } .lightbox__nav--next { right: 1rem; } }
+@media (max-width: 650px) {
+  .gallery__heading { grid-template-columns: 1fr; gap: 1rem; }
+  .gallery__heading .section-copy { margin-left: 0; }
+  .gallery__grid { display: flex; overflow-x: auto; gap: .8rem; margin-right: calc(var(--container-pad) * -1); margin-left: calc(var(--container-pad) * -1); padding: 0 var(--container-pad) 1rem; scroll-snap-type: x mandatory; }
+  .gallery-item { flex: 0 0 82vw; height: 440px; scroll-snap-align: center; }
+}
+@media (pointer: coarse) { .gallery-item.reveal.visible, .gallery-item.reveal.visible:hover { transform: none; } }

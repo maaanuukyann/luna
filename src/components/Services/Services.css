@@ -1,0 +1,24 @@
+.services { background: var(--gradient-section); }
+.services__heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 3rem; }
+.services__heading .section-copy { max-width: 520px; margin-left: auto; }
+.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+.service-card { position: relative; overflow: hidden; min-height: 250px; padding: 1.8rem; border: 1px solid transparent; border-radius: var(--radius-md); background: var(--gradient-surface) padding-box, var(--gradient-border) border-box; background-size: 100% 100%, 240% 240%; transform-style: preserve-3d; animation: cardBorderFlow 12s ease-in-out infinite reverse; transition: transform 180ms ease-out, border-color var(--transition-slow), box-shadow var(--transition-slow); transition-delay: var(--delay, 0ms); }
+.service-card.reveal.visible { transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+.service-card.reveal.visible:not(.is-tilting) { transition-duration: 600ms; }
+.service-card::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 8rem; height: 8rem; border-radius: 50%; background: var(--accent-soft); transition: transform .5s ease; }
+.service-card::before { content: ""; position: absolute; inset: 0; z-index: 3; background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.18), transparent 38%); opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+.service-card.is-tilting::before { opacity: 1; }
+.service-card.reveal.visible:hover { transform: perspective(950px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); box-shadow: var(--shadow-md); }
+.service-card:hover::after { transform: scale(1.45); }
+.service-card__number { position: absolute; top: 1.4rem; right: 1.5rem; color: var(--border-strong); font-family: var(--font-display); font-size: .85rem; transform: translateZ(16px); }
+.service-card__icon { width: 3.55rem; height: 3.55rem; display: grid; place-items: center; border-radius: 1.1rem; background: var(--sage-soft); color: var(--sage-strong); transform: translateZ(24px); transition: transform var(--transition); }
+.service-card:nth-child(2n) .service-card__icon { background: var(--accent-soft); color: var(--accent); }
+.service-card:nth-child(3n) .service-card__icon { background: var(--honey-soft); color: var(--honey-strong); }
+.service-card:hover .service-card__icon { transform: translateZ(28px) rotate(-6deg) scale(1.05); }
+.service-card h3 { position: relative; z-index: 1; max-width: 85%; margin: 1.3rem 0 .55rem; color: var(--text); font-family: var(--font-display); font-size: 1.45rem; transform: translateZ(18px); }
+.service-card p { position: relative; z-index: 1; max-width: 90%; margin: 0; color: var(--text-muted); font-size: .83rem; line-height: 1.65; transform: translateZ(12px); }
+.service-card__arrow { position: absolute; right: 1.55rem; bottom: 1.5rem; z-index: 1; width: 2.15rem; height: 2.15rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); transition: transform var(--transition); }
+.service-card:hover .service-card__arrow { transform: translateX(4px); }
+@media (max-width: 900px) { .services__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 650px) { .services__heading { grid-template-columns: 1fr; gap: 1rem; } .services__heading .section-copy { margin-left: 0; } .services__grid { grid-template-columns: 1fr; } }
+@media (pointer: coarse) { .service-card.reveal.visible, .service-card.reveal.visible:hover { transform: none; } }

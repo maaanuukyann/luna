@@ -1,0 +1,24 @@
+.has-paw-cursor, .has-paw-cursor * { cursor: none !important; }
+.paw-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2600;
+  width: 24px;
+  height: 26px;
+  color: var(--honey);
+  opacity: 0;
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--chocolate) 28%, transparent));
+  pointer-events: none;
+  transform: translate3d(calc(var(--cursor-left, -50px) - 3px), calc(var(--cursor-top, -50px) - 4px), 0) rotate(-14deg) scale(.76);
+  transform-origin: center;
+  transition: transform 55ms linear, opacity 150ms ease, scale 180ms cubic-bezier(.2,.8,.2,1), color 180ms ease, filter 180ms ease;
+  will-change: transform;
+}
+.paw-cursor--visible { opacity: 1; }
+.paw-cursor svg { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; fill: currentColor; stroke: color-mix(in srgb, var(--cream) 44%, transparent); stroke-width: .7; }
+.paw-cursor__halo { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--honey) 35%, transparent); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--honey) 13%, transparent), transparent 68%); opacity: .45; transform: translate(-50%, -50%) scale(.72); transition: transform 180ms ease, opacity 180ms ease, border-color 180ms ease; }
+@media (pointer: coarse), (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .paw-cursor { display: none !important; }
+  .has-paw-cursor, .has-paw-cursor * { cursor: auto !important; }
+}

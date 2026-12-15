@@ -1,0 +1,20 @@
+.legal-page { min-height: 100vh; background: var(--gradient-page); }
+.legal-header { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.legal-header > a { color: inherit; text-decoration: none; }
+.legal-header > div { display: flex; align-items: center; gap: .7rem; }
+.legal-languages { display: flex; padding: .25rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.legal-languages button { padding: .45rem .58rem; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: .62rem; font-weight: 900; }
+.legal-languages button.active { background: var(--accent-soft); color: var(--accent); }
+.legal-theme { width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; }
+.legal-content { max-width: 900px; padding-top: clamp(3rem, 8vw, 7rem); padding-bottom: 7rem; }
+.legal-back { width: fit-content; display: flex; align-items: center; gap: .45rem; margin-bottom: 2rem; color: var(--text-muted); font-size: .72rem; font-weight: 800; text-decoration: none; }
+.legal-content h1 { max-width: 760px; margin: 1rem 0 .6rem; color: var(--text); font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+.legal-updated { color: var(--accent); font-size: .68rem; font-weight: 850; }
+.legal-lead { max-width: 720px; margin: 2rem 0 3rem; color: var(--text-soft); font-size: 1.05rem; line-height: 1.8; }
+.legal-content > section { padding: 2rem 0; border-top: 1px solid var(--border); }
+.legal-content > section h2 { margin: 0 0 .8rem; color: var(--text); font-family: var(--font-display); font-size: 1.65rem; font-weight: 500; }
+.legal-content > section p { margin: 0; color: var(--text-muted); line-height: 1.85; }
+.legal-contact { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 2rem; padding: 1.2rem; border-radius: 1rem; background: var(--accent-soft); color: var(--text-soft); font-size: .78rem; }
+.legal-contact svg, .legal-contact a { color: var(--accent); }
+.legal-contact a { font-weight: 850; text-decoration: none; }
+@media (max-width: 560px) { .legal-header { min-height: 7rem; align-items: flex-start; flex-direction: column; justify-content: center; gap: .7rem; } .legal-content { padding-top: 3rem; } }
